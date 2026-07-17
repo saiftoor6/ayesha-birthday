@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Teeba! 💖</title>
+    <style>
+        :root {
+            --pink-primary: #ff85a2;
+            --pink-light: #fbc4d0;
+            --bg-pastel: #fff0f3;
+            --text-dark: #4a4a4a;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-pastel);
+            color: var(--text-dark);
+            text-align: center;
+            overflow-x: hidden;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 40px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(255, 133, 162, 0.2);
+            position: relative;
+            z-index: 10;
+        }
+
+        h1 {
+            color: var(--pink-primary);
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        p.subtitle {
+            font-size: 1.1rem;
+            color: #777;
+            margin-bottom: 30px;
+        }
+
+        /* --- CAKE SECTION --- */
+        .cake-container {
+            margin: 40px auto;
+            position: relative;
+            width: 150px;
+            height: 150px;
+            cursor: pointer;
+        }
+
+        .cake {
+            position: absolute;
+            bottom: 0;
+            width: 150px;
+            height: 90px;
+            background: #f4a261;
+            border-radius: 10px 10px 4px 4px;
+            box-shadow: inset 0 5px 0 #e76f51, 0 4px 0 #d4a373;
+        }
+
+        .frosting {
+            position: absolute;
+            top: 55px;
+            width: 150px;
+            height: 20px;
+            background: #fff;
+            border-radius: 0 0 10px 10px;
+        }
+
+        .candle {
+            position: absolute;
+            bottom: 90px;
+            left: 65px;
+            width: 16px;
+            height: 40px;
+            background: repeating-linear-gradient(45deg, #ffb703, #ffb703 5px, #fff 5px, #fff 10px);
+            border-radius: 3px 3px 0 0;
+        }
+
+        .flame {
+            position: absolute;
+            top: -15px;
+            left: 2px;
+            width: 12px;
+            height: 20px;
+            background: #ff4d00;
+            border-radius: 50% 50% 20% 20%;
+            box-shadow: 0 0 10px #ffb703;
+            animation: flicker 0.6s infinite alternate;
+            transition: opacity 0.3s ease;
+        }
+
+        @keyframes flicker {
+            0% { transform: scale(1); }
+            100% { transform: scale(1.1) rotate(2deg); }
+        }
+
+        .cake-instruction {
+            font-size: 0.9rem;
+            color: var(--pink-primary);
+            font-weight: bold;
+            margin-top: 10px;
+        }
+
+        /* --- ENVELOPE / LETTER SECTION --- */
+        .envelope-wrapper {
+            margin: 40px auto;
+            perspective: 1000px;
+        }
+
+        .envelope {
+            position: relative;
+            width: 200px;
+            height: 130px;
+            background: var(--pink-light);
+            margin: 0 auto;
+            border-radius: 0 0 5px 5px;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        .envelope:hover {
+            transform: translateY(-5px);
+        }
+
+        .envelope::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            border-left: 100px solid transparent;
+            border-right: 100px solid transparent;
+            border-top: 70px solid var(--pink-primary);
+            transform-origin: top;
+            transition: transform 0.4s 0.2s;
+            z-index: 3;
+        }
+
+        .envelope.open::before {
+            transform: rotateX(180deg);
+            z-index: 1;
+        }
+
+        .letter {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            width: 180px;
+            height: 110px;
+            background: white;
+            padding: 10px;
+            border-radius: 5px;
+            z-index: 2;
+            transition: transform 0.5s ease, z-index 0s 0.2s;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            font-size: 0.8rem;
+            overflow: hidden;
+        }
+
+        .envelope.open .letter {
+            transform: translateY(-90px);
+            z-index: 4;
+            height: auto;
+            max-height: 300px;
+            width: 280px;
+            left: -40px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+            font-size: 1rem;
+            padding: 20px;
+        }
+
+        /* --- FLOATING HEARTS --- */
+        .heart {
+            position: absolute;
+            color: rgba(255, 133, 162, 0.6);
+            font-size: 20px;
+            animation: float Up 5s linear infinite;
+            bottom: -20px;
+            user-select: none;
+            pointer-events: none;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-100vh) rotate(360deg); opacity: 0; }
+        }
+
+        .hidden { display: none; }
+        
+        .wishes {
+            font-style: italic;
+            line-height: 1.6;
+            color: #555;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Happy Birthday, Teeba! 💕</h1>
+        <p class="subtitle">A special little space made just for you.</p>
+
+        <!-- Interactive Cake Section -->
+        <div class="cake-container" onclick="blowCandle()">
+            <div class="candle">
+                <div class="flame" id="cake-flame"></div>
+            </div>
+            <div class="cake">
+                <div class="frosting"></div>
+            </div>
+        </div>
+        <p class="cake-instruction" id="cake-text">Make a wish and click the candle to blow it out! 🎂</p>
+
+        <hr style="border: 0; height: 1px; background: #eee; margin: 40px 0;">
+
+        <!-- Interactive Letter Section -->
+        <p style="font-weight: bold; margin-bottom: 10px; color: #666;">You have a new message. Click to open: 👀</p>
+        <div class="envelope-wrapper">
+            <div class="envelope" id="my-envelope" onclick="openLetter()">
+                <div class="letter" id="my-letter">
+                    <div class="wishes">
+                        <strong>Dear Teeba,</strong><br><br>
+                        Happy Birthday! 💖 I wanted to make something entirely unique for your special day. 
+                        You deserve the world, and I hope this small website brings a huge smile to your face today.<br><br>
+                        Have the most amazing day ever! ✨
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Blow out the candle feature
+        function blowCandle() {
+            const flame = document.getElementById('cake-flame');
+            const text = document.getElementById('cake-text');
+            flame.style.opacity = '0';
+            text.innerHTML = "✨ Your wish is sent into the universe! Happy Birthday! ✨";
+            
+            // Trigger extra bursts of floating hearts
+            for(let i=0; i<15; i++) {
+                setTimeout(createHeart, i * 100);
+            }
+        }
+
+        // Open the letter feature
+        function openLetter() {
+            const envelope = document.getElementById('my-envelope');
+            envelope.classList.toggle('open');
+        }
+
+        // Floating Hearts Background System
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerHTML = ['❤️','💖','✨','🌸','🎈'][Math.floor(Math.random() * 5)];
+            heart.style.left = Math.random() * 100 + "vw";
+            heart.style.animationDuration = (Math.random() * 3 + 3) + "s";
+            heart.style.fontSize = (Math.random() * 15 + 15) + "px";
+            document.body.appendChild(heart);
+
+            setTimeout(() => {
+                heart.remove();
+            }, 6000);
+        }
+        
+        // Keep generating background hearts gently
+        setInterval(createHeart, 400);
+    </script>
+</body>
+</html>
